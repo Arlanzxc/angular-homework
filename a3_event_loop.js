@@ -35,19 +35,20 @@ function runA3(){
     // TODO: Write code that produces EXACTLY the EXPECTED order.
     // Start with the first sync log:
     log("1 sync start");
+    
+    setTimeout(() => {log("6 timeout");},0);
 
-    // Schedule a macrotask (should be LAST overall):
-    // TODO: set a timeout that logs "6 timeout"
+    Promise.resolve()
+        .then(() => {
+            log("3 microtask: promise.then");
+            queueMicrotask(() => log("5 microtask: nested"));
+    });
 
-    // Schedule a microtask via Promise.then:
-    //   Inside that microtask, also enqueue ANOTHER microtask that logs "5 microtask: nested"
-    // TODO:
+    queueMicrotask(() => {
+        log("4 microtask: queueMicrotask");
+    });
 
-
-    // Schedule a queueMicrotask that logs "4 microtask: queueMicrotask"
-    // TODO:
-
-    // End of synchronous section:
+    
     log("2 sync end");
     // ─────────────────────────────────────────────────────────────
 
